@@ -1,0 +1,28 @@
+services:
+
+  api:
+    image: student_api
+    volumes:
+      - ./simple_api/student_age.json:/data/student_age.json
+    ports:
+      - "5000:5000"
+    networks:
+      - student_network
+
+  website:
+    image: php:apache
+    environment:
+      - USERNAME=toto
+      - PASSWORD=python
+    volumes:
+      - ./website:/var/www/html
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    networks:
+      - student_network
+
+networks:
+  student_network:
+    driver: bridge
